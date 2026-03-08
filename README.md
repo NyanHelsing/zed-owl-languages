@@ -1,14 +1,15 @@
-# Zed OWL 2 Functional Syntax Extension
+# Zed OWL Languages Extension
 
-This repository contains a local Zed extension that adds support for OWL 2 Functional Syntax (`.owl`, `.ofn`).
-The extension is a pure language extension backed by a bundled Tree-sitter grammar.
+This repository contains a local Zed extension that adds support for multiple OWL serializations in Zed.
+The extension is a pure language extension backed by Tree-sitter grammars.
 
 ## Features
 
-- Language registration for `.owl` and `.ofn` files
-- Tree-sitter grammar for OWL 2 Functional Syntax forms
-- Syntax highlighting for OWL keywords, IRIs, literals, variables, and comments
-- Bracket matching for functional syntax parentheses
+- OWL 2 Functional Syntax (`.ofn`, `.owl` when the file starts with `Prefix(` or `Ontology(`)
+- OWL 2 Manchester Syntax (`.omn`, `.manchester`)
+- OWL Turtle / RDF Turtle (`.ttl`)
+- OWL/XML (`.owx`, `.owlxml`)
+- Syntax highlighting, brackets, and indentation queries for the supported formats
 
 ## Development
 
@@ -18,7 +19,7 @@ Use the local Nix dev shell:
 nix develop
 ```
 
-Generate and validate the grammar:
+Generate and validate the bundled Functional Syntax grammar:
 
 ```bash
 nix develop -c npx tree-sitter-cli generate
@@ -58,6 +59,9 @@ Then point Zed at the built binary using an external formatter:
 For local development in Zed, install this repository as a dev extension from:
 
 `/home/localadmin/zed-owl-2-functional-syntax-extension`
+
+The Functional Syntax formatter currently targets `OWL 2 Functional Syntax`.
+The other supported OWL formats currently provide parsing and highlighting support only.
 
 ## Publishing
 

@@ -1,0 +1,5 @@
+name = "OWL/XML"
+grammar = "owl_xml"
+path_suffixes = ["owl", "owx", "owlxml"]
+first_line_pattern = "^\\s*(<\\?xml|<([A-Za-z_][A-Za-z0-9_.-]*:)?(Ontology|RDF)\\b)"
+tab_size = 2

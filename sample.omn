@@ -1,0 +1,19 @@
+Prefix: : <http://example.com/owl/families#>
+Prefix: owl: <http://www.w3.org/2002/07/owl#>
+Prefix: xsd: <http://www.w3.org/2001/XMLSchema#>
+
+Ontology: <http://example.com/owl/families>
+
+Class: Person
+
+Class: Parent
+  SubClassOf:
+    Person and hasChild some Person
+
+ObjectProperty: hasChild
+  Domain: Person
+  Range: Person
+
+Individual: alice
+  Types: Parent
+  Facts: age "42"^^xsd:integer

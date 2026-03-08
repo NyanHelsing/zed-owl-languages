@@ -1,0 +1,6 @@
+name = "OWL 2 Manchester Syntax"
+grammar = "owl_manchester"
+path_suffixes = ["omn", "manchester"]
+first_line_pattern = "^(Prefix:|Ontology:|Class:|ObjectProperty:|DataProperty:|AnnotationProperty:|Individual:)"
+tab_size = 2
+
