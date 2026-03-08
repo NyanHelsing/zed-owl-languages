@@ -8,7 +8,7 @@ repository = "https://github.com/NyanHelsing/zed-owl-languages"
 
 [grammars.owl_functional_syntax]
 repository = "https://github.com/NyanHelsing/zed-owl-languages"
-rev = "e0b86d7b1ea978493e4a626693f665d2f124ee22"
+rev = "d94f33cbc30206f83d806b66f5695764d0c35ff8"
 
 [grammars.owl_manchester]
 repository = "https://github.com/janekx21/tree-sitter-owl2-manchester-syntax"
