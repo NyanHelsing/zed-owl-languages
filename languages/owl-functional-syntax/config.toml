@@ -1,0 +1,5 @@
+name = "OWL 2 Functional Syntax"
+grammar = "owl_functional_syntax"
+path_suffixes = ["owl", "ofn"]
+line_comments = ["# "]
+tab_size = 2

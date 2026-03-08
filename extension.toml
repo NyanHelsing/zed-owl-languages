@@ -1,0 +1,11 @@
+id = "owl-functional-syntax"
+name = "OWL 2 Functional Syntax"
+version = "0.0.1"
+schema_version = 1
+authors = ["localadmin"]
+description = "Support for OWL 2 Functional Syntax (.owl, .ofn) in Zed."
+repository = "file:///home/localadmin/zed-owl-2-functional-syntax-extension"
+
+[grammars.owl_functional_syntax]
+repository = "file:///home/localadmin/zed-owl-2-functional-syntax-extension"
+rev = "HEAD"

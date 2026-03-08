@@ -1,0 +1,43 @@
+Prefix(:=<http://example.com/owl/families/>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+Ontology(
+  <http://example.com/owl/families>
+  <http://example.com/owl/families/1.0>
+  Import(<http://example.com/owl/common>)
+  Annotation(rdfs:comment "Family relationships ontology"@en)
+
+  Declaration(Class(:Person))
+  Declaration(Class(:Parent))
+  Declaration(Class(:Female))
+  Declaration(Class(:Male))
+  Declaration(ObjectProperty(:hasChild))
+  Declaration(ObjectProperty(:hasParent))
+  Declaration(ObjectProperty(:hasBrother))
+  Declaration(ObjectProperty(:hasUncle))
+  Declaration(DataProperty(:age))
+  Declaration(NamedIndividual(:alice))
+  Declaration(NamedIndividual(:bob))
+
+  SubClassOf(:Parent ObjectSomeValuesFrom(:hasChild :Person))
+  EquivalentClasses(:Mother ObjectIntersectionOf(:Parent :Female))
+  DisjointClasses(:Male :Female)
+
+  SubObjectPropertyOf(ObjectPropertyChain(:hasParent :hasBrother) :hasUncle)
+  ObjectPropertyDomain(:hasChild :Person)
+  FunctionalDataProperty(:age)
+
+  ClassAssertion(:Parent :alice)
+  DataPropertyAssertion(:age :alice "42"^^xsd:integer)
+  DifferentIndividuals(:alice :bob)
+
+  DatatypeDefinition(
+    :AdultAge
+    DatatypeRestriction(
+      xsd:integer
+      FacetRestriction(>= "18"^^xsd:integer)
+    )
+  )
+)

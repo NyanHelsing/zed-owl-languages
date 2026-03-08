@@ -1,0 +1,10 @@
+{
+  "name": "tree-sitter-owl-functional-syntax",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Tree-sitter grammar for OWL 2 Functional Syntax",
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "parse:sample": "tree-sitter parse sample.owl"
+  }
+}

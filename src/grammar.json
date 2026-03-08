@@ -1,0 +1,848 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
+  "name": "owl_functional_syntax",
+  "word": "identifier",
+  "rules": {
+    "source_file": {
+      "type": "REPEAT",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_term"
+      }
+    },
+    "comment": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "#"
+          },
+          {
+            "type": "PATTERN",
+            "value": ".*"
+          }
+        ]
+      }
+    },
+    "_term": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "prefix_directive"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "application"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "typed_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "language_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "number_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "boolean_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "full_iri"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "abbreviated_iri"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "prefix_name"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "blank_node"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "facet"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        }
+      ]
+    },
+    "prefix_directive": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "Prefix"
+            },
+            "named": true,
+            "value": "keyword"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "FIELD",
+          "name": "prefix",
+          "content": {
+            "type": "SYMBOL",
+            "name": "prefix_name"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "="
+        },
+        {
+          "type": "FIELD",
+          "name": "iri",
+          "content": {
+            "type": "SYMBOL",
+            "name": "full_iri"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "application": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "keyword"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "argument",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_term"
+            }
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "keyword": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 2,
+        "content": {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "Annotation"
+            },
+            {
+              "type": "STRING",
+              "value": "AnnotationAssertion"
+            },
+            {
+              "type": "STRING",
+              "value": "AnnotationProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "AnnotationPropertyDomain"
+            },
+            {
+              "type": "STRING",
+              "value": "AnnotationPropertyRange"
+            },
+            {
+              "type": "STRING",
+              "value": "AnonymousIndividual"
+            },
+            {
+              "type": "STRING",
+              "value": "AsymmetricObjectProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "Class"
+            },
+            {
+              "type": "STRING",
+              "value": "ClassAssertion"
+            },
+            {
+              "type": "STRING",
+              "value": "DataAllValuesFrom"
+            },
+            {
+              "type": "STRING",
+              "value": "DataComplementOf"
+            },
+            {
+              "type": "STRING",
+              "value": "DataExactCardinality"
+            },
+            {
+              "type": "STRING",
+              "value": "DataHasValue"
+            },
+            {
+              "type": "STRING",
+              "value": "DataIntersectionOf"
+            },
+            {
+              "type": "STRING",
+              "value": "DataMaxCardinality"
+            },
+            {
+              "type": "STRING",
+              "value": "DataMinCardinality"
+            },
+            {
+              "type": "STRING",
+              "value": "DataOneOf"
+            },
+            {
+              "type": "STRING",
+              "value": "DataProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "DataPropertyAssertion"
+            },
+            {
+              "type": "STRING",
+              "value": "DataPropertyDomain"
+            },
+            {
+              "type": "STRING",
+              "value": "DataPropertyRange"
+            },
+            {
+              "type": "STRING",
+              "value": "DataSomeValuesFrom"
+            },
+            {
+              "type": "STRING",
+              "value": "DataUnionOf"
+            },
+            {
+              "type": "STRING",
+              "value": "Datatype"
+            },
+            {
+              "type": "STRING",
+              "value": "DatatypeDefinition"
+            },
+            {
+              "type": "STRING",
+              "value": "DatatypeRestriction"
+            },
+            {
+              "type": "STRING",
+              "value": "Declaration"
+            },
+            {
+              "type": "STRING",
+              "value": "DifferentIndividuals"
+            },
+            {
+              "type": "STRING",
+              "value": "DisjointClasses"
+            },
+            {
+              "type": "STRING",
+              "value": "DisjointDataProperties"
+            },
+            {
+              "type": "STRING",
+              "value": "DisjointObjectProperties"
+            },
+            {
+              "type": "STRING",
+              "value": "DisjointUnion"
+            },
+            {
+              "type": "STRING",
+              "value": "EquivalentClasses"
+            },
+            {
+              "type": "STRING",
+              "value": "EquivalentDataProperties"
+            },
+            {
+              "type": "STRING",
+              "value": "EquivalentObjectProperties"
+            },
+            {
+              "type": "STRING",
+              "value": "FacetRestriction"
+            },
+            {
+              "type": "STRING",
+              "value": "FunctionalDataProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "FunctionalObjectProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "HasKey"
+            },
+            {
+              "type": "STRING",
+              "value": "Import"
+            },
+            {
+              "type": "STRING",
+              "value": "InverseFunctionalObjectProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "InverseObjectProperties"
+            },
+            {
+              "type": "STRING",
+              "value": "IrreflexiveObjectProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "NamedIndividual"
+            },
+            {
+              "type": "STRING",
+              "value": "NegativeDataPropertyAssertion"
+            },
+            {
+              "type": "STRING",
+              "value": "NegativeObjectPropertyAssertion"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectAllValuesFrom"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectComplementOf"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectExactCardinality"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectHasSelf"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectHasValue"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectIntersectionOf"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectInverseOf"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectMaxCardinality"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectMinCardinality"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectOneOf"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectPropertyAssertion"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectPropertyChain"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectPropertyDomain"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectPropertyRange"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectSomeValuesFrom"
+            },
+            {
+              "type": "STRING",
+              "value": "ObjectUnionOf"
+            },
+            {
+              "type": "STRING",
+              "value": "Ontology"
+            },
+            {
+              "type": "STRING",
+              "value": "Prefix"
+            },
+            {
+              "type": "STRING",
+              "value": "ReflexiveObjectProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "SameIndividual"
+            },
+            {
+              "type": "STRING",
+              "value": "SubAnnotationPropertyOf"
+            },
+            {
+              "type": "STRING",
+              "value": "SubClassOf"
+            },
+            {
+              "type": "STRING",
+              "value": "SubDataPropertyOf"
+            },
+            {
+              "type": "STRING",
+              "value": "SubObjectPropertyOf"
+            },
+            {
+              "type": "STRING",
+              "value": "SymmetricObjectProperty"
+            },
+            {
+              "type": "STRING",
+              "value": "TransitiveObjectProperty"
+            }
+          ]
+        }
+      }
+    },
+    "facet": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "fractionDigits"
+          },
+          {
+            "type": "STRING",
+            "value": "langRange"
+          },
+          {
+            "type": "STRING",
+            "value": "length"
+          },
+          {
+            "type": "STRING",
+            "value": "maxExclusive"
+          },
+          {
+            "type": "STRING",
+            "value": "maxInclusive"
+          },
+          {
+            "type": "STRING",
+            "value": "maxLength"
+          },
+          {
+            "type": "STRING",
+            "value": "minExclusive"
+          },
+          {
+            "type": "STRING",
+            "value": "minInclusive"
+          },
+          {
+            "type": "STRING",
+            "value": "minLength"
+          },
+          {
+            "type": "STRING",
+            "value": "pattern"
+          },
+          {
+            "type": "STRING",
+            "value": "totalDigits"
+          },
+          {
+            "type": "STRING",
+            "value": "<"
+          },
+          {
+            "type": "STRING",
+            "value": "<="
+          },
+          {
+            "type": "STRING",
+            "value": ">"
+          },
+          {
+            "type": "STRING",
+            "value": ">="
+          }
+        ]
+      }
+    },
+    "typed_literal": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "string_literal"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "number_literal"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "boolean_literal"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "^^"
+        },
+        {
+          "type": "FIELD",
+          "name": "datatype",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "full_iri"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "abbreviated_iri"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "language_literal": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "string_literal"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "language",
+          "content": {
+            "type": "SYMBOL",
+            "name": "language_tag"
+          }
+        }
+      ]
+    },
+    "string_literal": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "\""
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "string_content"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "escape_sequence"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "\""
+        }
+      ]
+    },
+    "string_content": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[^\"\\\\\\r\\n]+"
+      }
+    },
+    "escape_sequence": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "\\"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[\"\\\\btnrf]"
+          }
+        ]
+      }
+    },
+    "language_tag": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "@"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[A-Za-z]+(?:-[A-Za-z0-9]+)*"
+          }
+        ]
+      }
+    },
+    "number_literal": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[+-]?[0-9]+"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[+-]?[0-9]+\\.[0-9]+([eE][+-]?[0-9]+)?"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[+-]?[0-9]+[eE][+-]?[0-9]+"
+          }
+        ]
+      }
+    },
+    "boolean_literal": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "true"
+          },
+          {
+            "type": "STRING",
+            "value": "false"
+          }
+        ]
+      }
+    },
+    "full_iri": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 3,
+        "content": {
+          "type": "PATTERN",
+          "value": "<[^>\\r\\n]+>"
+        }
+      }
+    },
+    "prefix_name": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[A-Za-z][A-Za-z0-9._-]*"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "STRING",
+            "value": ":"
+          }
+        ]
+      }
+    },
+    "abbreviated_iri": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "prefix",
+            "content": {
+              "type": "SYMBOL",
+              "name": "prefix_name"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "local",
+            "content": {
+              "type": "SYMBOL",
+              "name": "local_name"
+            }
+          }
+        ]
+      }
+    },
+    "local_name": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[A-Za-z0-9_][A-Za-z0-9._~-]*"
+      }
+    },
+    "blank_node": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "_:"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[A-Za-z][A-Za-z0-9._-]*"
+          }
+        ]
+      }
+    },
+    "variable": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "?"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[A-Za-z_][A-Za-z0-9._-]*"
+          }
+        ]
+      }
+    },
+    "identifier": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[A-Za-z][A-Za-z0-9._-]*"
+      }
+    }
+  },
+  "extras": [
+    {
+      "type": "PATTERN",
+      "value": "\\s+"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "comment"
+    }
+  ],
+  "conflicts": [],
+  "precedences": [],
+  "externals": [],
+  "inline": [],
+  "supertypes": [],
+  "reserved": {}
+}
