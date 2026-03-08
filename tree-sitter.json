@@ -1,0 +1,27 @@
+{
+  "grammars": [
+    {
+      "name": "owl_functional_syntax",
+      "camelcase": "OwlFunctionalSyntax",
+      "scope": "source.owl-functional-syntax",
+      "path": ".",
+      "file-types": [
+        "ofn",
+        "owl"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "0.0.1",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for OWL 2 Functional Syntax"
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false
+  }
+}
