@@ -4,12 +4,11 @@ version = "0.0.1"
 schema_version = 1
 authors = ["localadmin"]
 description = "Support for OWL Functional Syntax, Manchester Syntax, Turtle, and XML-based OWL files in Zed."
-# Replace this local URL with the public GitHub repository URL before publishing.
-repository = "file:///home/localadmin/zed-owl-2-functional-syntax-extension"
+repository = "https://github.com/NyanHelsing/zed-owl-languages"
 
 [grammars.owl_functional_syntax]
-repository = "file:///home/localadmin/zed-owl-2-functional-syntax-extension"
-rev = "b54e37dcad5d247450eab3f1eea9bea38b23d8bd"
+repository = "https://github.com/NyanHelsing/zed-owl-languages"
+rev = "e0b86d7b1ea978493e4a626693f665d2f124ee22"
 
 [grammars.owl_manchester]
 repository = "https://github.com/janekx21/tree-sitter-owl2-manchester-syntax"

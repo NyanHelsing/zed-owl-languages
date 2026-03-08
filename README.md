@@ -65,11 +65,13 @@ The other supported OWL formats currently provide parsing and highlighting suppo
 
 ## Publishing
 
-To publish this extension, the repository must be pushed to a public GitHub repository and [extension.toml](/home/localadmin/zed-owl-2-functional-syntax-extension/extension.toml) must use that HTTPS repository URL instead of a local `file://` URL.
+This repository is intended to be published from:
+
+`https://github.com/NyanHelsing/zed-owl-languages`
 
 Zed's current publishing flow is:
 
 1. Push this repository to GitHub.
-2. Set the root `repository` field in `extension.toml` to that GitHub URL.
-3. Set the grammar repository in `extension.toml` to the same GitHub URL and pin `rev` to the commit being published.
+2. Keep the root `repository` field in `extension.toml` pointed at that GitHub URL.
+3. Keep the bundled Functional Syntax grammar repository in `extension.toml` pointed at the same GitHub URL and pin `rev` to the commit being published.
 4. Open a PR against `zed-industries/extensions` that adds this repo as a submodule and registers the version in their top-level `extensions.toml`.
