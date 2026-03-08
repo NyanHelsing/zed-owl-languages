@@ -22,6 +22,5 @@
 
 "(" @punctuation.bracket
 ")" @punctuation.bracket
-":=" @operator
 "=" @operator
 "^^" @operator

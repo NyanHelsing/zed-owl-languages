@@ -8,4 +8,4 @@ repository = "file:///home/localadmin/zed-owl-2-functional-syntax-extension"
 
 [grammars.owl_functional_syntax]
 repository = "file:///home/localadmin/zed-owl-2-functional-syntax-extension"
-rev = "HEAD"
+rev = "main"
