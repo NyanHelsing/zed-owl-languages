@@ -4,8 +4,9 @@ version = "0.0.1"
 schema_version = 1
 authors = ["localadmin"]
 description = "Support for OWL 2 Functional Syntax (.owl, .ofn) in Zed."
+# Replace this local URL with the public GitHub repository URL before publishing.
 repository = "file:///home/localadmin/zed-owl-2-functional-syntax-extension"
 
 [grammars.owl_functional_syntax]
 repository = "file:///home/localadmin/zed-owl-2-functional-syntax-extension"
-rev = "main"
+rev = "b54e37dcad5d247450eab3f1eea9bea38b23d8bd"
